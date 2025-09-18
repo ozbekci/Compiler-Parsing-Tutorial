@@ -220,7 +220,7 @@ Bir non-terminal, tanımının en solunda kendisini tekrar çağırıyorsa buna 
 <expr> ::= <expr> "+" <pow> | <pow>
 ```
 
-Bu kuralda `<expr>` kendisini en başta çağırıyor. Bu, sol birleşmeli işlemler için kullanışlıdır fakat bazı parser türlerinde (ör. recursive descent) sonsuz döngüye sebep olabilir.
+Bu kuralda `<expr>` kendisini en başta çağırıyor.
 
 ![alt text](image-2.png)
 
@@ -230,7 +230,7 @@ Recursive descent parser ilk olarak soldan açmayı dener.
 
 Terminale ulaşmadan recursion devam eder → infinite loop.
 
-Çözüm: Left recursion’ı kırmak (ör. <expr> ::= <number> <expr'>)
+> Bu repodaki ast_parcer.cpp de recursive descent parser yaklaşımı kullanılmıştır. Left recursion (sol özyineleme) klasik haliyle recursive descent ile çalışmaz, sonsuz döngüye girer. Kodlarda left recursion'ı sağ özyinelemeye çevirerek (yardımcı fonksiyonlarla) nasıl çözdüğümü ve AST'nin doğru şekilde üretildiğini doğrudan inceleyebilirsiniz.
 
 #### Left Recursion Nasıl Çözülür?
 
@@ -242,3 +242,7 @@ Sol özyinelemeyi sağ özyinelemeye çevirerek çözebiliriz. Yani kuralı şu 
 ```
 
 Burada `<expr'>` yeni bir non-terminaldir ve ε (epsilon) boş üretimi temsil eder. Bu dönüşüm, parser'ın sonsuz döngüye girmesini engeller.
+
+---
+
+> Son Not: Grammar kurallarına ve kodun yapısına dikkat ederseniz, C++ kodunda çağırılan parse fonksiyonlarının sırası (ör. `parseExpr`, `parsePow`, `parseNumber`), grammar kurallarındaki üretim sırasıyla birebir aynıdır. Yani kodun akışı, grammar'ın tanımladığı dilin yapısını doğrudan takip eder. Bu, parser yazarken kodun okunabilirliğini ve doğruluğunu artırır.
